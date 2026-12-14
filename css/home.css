@@ -78,3 +78,34 @@ section[id] { scroll-margin-top: 80px; }
 .politica { --c: var(--politica); }
 .entretenimiento { --c: var(--entretenimiento); }
 .otros { --c: var(--otros); }
+
+/* Ejemplo de cómo se ve el juego */
+.demo { margin-top: 1.2rem; border: 1px solid var(--borde); border-radius: 16px; overflow: hidden; background: var(--fondo); box-shadow: var(--sombra); }
+.demo-barra { display: flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.9rem; background: #0b0e1b; border-bottom: 1px solid var(--borde); }
+.demo-barra span { width: 10px; height: 10px; border-radius: 50%; background: #2b3156; }
+.demo-barra em { margin-left: 0.6rem; font-style: normal; font-size: 0.78rem; color: var(--suave); }
+.demo-cuerpo { padding: 1.2rem 1.3rem 1.4rem; }
+.demo-cabeza { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.demo-fecha { margin: 0; color: var(--suave); font-size: 0.85rem; }
+.demo-cabeza h3 { font-size: 1.35rem; margin: 0.1rem 0 0; }
+.demo-pos { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 0.5rem 0.9rem; text-align: center; }
+.demo-pos span, .demo-pos small { display: block; color: var(--suave); font-size: 0.75rem; }
+.demo-pos strong { font-family: "Space Grotesk"; font-size: 1.4rem; color: var(--acento-2); }
+.demo-tabla { min-width: 640px; }
+.demo-tabla td { vertical-align: top; font-size: 0.9rem; }
+.demo-tabla .punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 0.5rem; vertical-align: middle; }
+.demo-tabla .votos { color: var(--suave); font-size: 0.85rem; }
+.demo-tabla .votos.oculto { font-style: italic; }
+.demo-tabla .resultado { color: var(--texto); font-weight: 600; }
+.estado { font-size: 0.78rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+.estado.abierta { background: #4ade8022; color: var(--ok); }
+.estado.cerrada { background: #ffffff14; color: var(--texto); }
+.estado.proxima { background: #6cc6ff22; color: var(--acento); }
+.pendiente { color: var(--acento-2); font-weight: 600; }
+.pts.ganados { color: var(--ok); font-weight: 700; font-family: "Space Grotesk"; font-size: 1.05rem; }
+.demo-tabla-pos { margin-top: 1.2rem; max-width: 360px; }
+.demo-tabla-pos h4 { margin: 0 0 0.5rem; font-family: "Space Grotesk"; }
+.demo-tabla-pos ol { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.demo-tabla-pos li span { display: inline-block; min-width: 120px; }
+.demo-tabla-pos li strong { color: var(--suave); font-weight: 600; }
+.demo-tabla-pos li.yo span, .demo-tabla-pos li.yo strong { color: var(--acento); }
