@@ -21,6 +21,7 @@
       <a href="#como">Cómo se juega</a>
       <a href="#reglas">Reglas</a>
       <a href="#calendario">Calendario</a>
+      <a href="#ejemplo">Ejemplo</a>
     </nav>
     <span class="btn chico deshabilitado" aria-disabled="true" title="Disponible pronto">Entrar a jugar</span>
   </header>
@@ -46,7 +47,7 @@
       <div class="pasos">
         <div class="paso"><span class="num">1</span><h3>Entrás con Google</h3><p>Abrís el sitio, entrás con tu cuenta y el admin te aprueba. Una sola vez.</p></div>
         <div class="paso"><span class="num">2</span><h3>Votás cada mes</h3><p>Se adivina la inflación, además de otros grandes eventos del 2027. Las votaciones se mantienen ocultas para que Lean no se copie.</p></div>
-        <div class="paso"><span class="num">3</span><h3>Sumás puntos</h3><p>Cuando se conoce el resultado, el sitio calcula los puntos solo y actualiza la tabla.</p></div>
+        <div class="paso"><span class="num">3</span><h3>Sumás puntos</h3><p>Cuando se conoce el resultado, el sitio calcula los puntos automáticamente y actualiza la tabla.</p></div>
         <div class="paso"><span class="num">4</span><h3>Un ganador</h3><p>Las votaciones terminan el 30 de noviembre. En diciembre, durante el Evento de Fin de Año, se entrega el premio al ganador.</p></div>
       </div>
     </section>
@@ -61,13 +62,12 @@
     <section class="bloque" id="reglas">
       <h2>Reglas</h2>
       <ul class="reglas">
-        <li><strong>Votos secretos hasta el cierre.</strong> Nadie ve lo que votaron los demás hasta que cierra la votación, para evitar que Lean se copie. Cuando cierra el plazo se ven todos los pronósticos, y cuando se conoce el resultado, se suman los puntos.</li>
+        <li><strong>Votos secretos hasta el cierre.</strong> Nadie ve lo que votaron los demás hasta que cierra la votación. Cuando cierra el plazo se ven todos los pronósticos, y cuando se conoce el resultado, se suman los puntos.</li>
         <li><strong>Podés cambiar tu voto</strong> todas las veces que quieras mientras la votación está abierta.</li>
         <li><strong>Fuera de fecha no se vota.</strong> El sistema no acepta votos después del cierre, ni siquiera sobornando al admin del juego.</li>
-        <li><strong>Resultado oficial:</strong> el admin lo carga cuando se conoce (por ejemplo, el dato de INDEC para la inflación). Los puntos se calculan solos.</li>
-        <li><strong>Pronósticos con números</strong> (inflación, dólar, Bitcoin, puntos de Colapinto): el acierto exacto suma el puntaje completo, 3 pts en la inflación y 10 pts en las apuestas anuales. Si nadie acierta, se llevan puntos quienes más se acercaron.</li>
-        <li><strong>Pronósticos con opciones</strong> (campeones, elecciones, hasta dónde llega Argentina): las apuestas largas (tabla anual, Copa Argentina, F1) valen 10 pts y los eventos del año, 3 pts. En la final de la Champions, el resultado exacto vale 3 pts y acertar solo el campeón, 1 pt.</li>
-        <li><strong>Desempate:</strong> si dos terminan con los mismos puntos, gana quien tenga más aciertos.</li>
+        <li><strong>Resultado oficial:</strong> el admin lo carga cuando se conoce. Los puntos se calculan automáticamente.</li>
+        <li><strong>Puntos:</strong> cada pronóstico suma puntos en función de la metodología y el plazo. La inflación suma 3 puntos por resultado exacto, o 1 punto para quien esté más cerca si nadie acertó. Los pronósticos de corto plazo suman 3 puntos, mientras que las apuestas anuales suman 10 puntos.</li>
+        <li><strong>Desempate:</strong> si dos o más terminan con los mismos puntos, gana quien tenga más aciertos.</li>
         <li><strong>Votaciones bonus:</strong> durante el año pueden aparecer votaciones extra sobre temas del momento.</li>
       </ul>
     </section>
@@ -77,6 +77,68 @@
       <h2>Calendario 2027</h2>
       <div class="leyenda" id="leyenda"></div>
       <div class="meses" id="meses"></div>
+    </section>
+
+    <!-- Ejemplo -->
+    <section class="bloque" id="ejemplo">
+      <h2>Así se ve el juego</h2>
+      <p class="suave">Un ejemplo de lo que verías al entrar el 20 de enero. Los nombres y los números son inventados.</p>
+      <div class="demo">
+        <div class="demo-barra"><span></span><span></span><span></span><em>prodepolemico2027.github.io</em></div>
+        <div class="demo-cuerpo">
+          <div class="demo-cabeza">
+            <div>
+              <p class="demo-fecha">Miércoles 20 de enero</p>
+              <h3>Este mes: Enero</h3>
+            </div>
+            <div class="demo-pos"><span>Tu posición</span><strong>1.º</strong><small>3 pts · empatado</small></div>
+          </div>
+          <div class="scroll-x">
+            <table class="tabla demo-tabla">
+              <thead><tr><th>Votación</th><th>Cierra</th><th>Tu voto</th><th>Qué votaron los demás</th><th class="num">Puntos</th></tr></thead>
+              <tbody>
+                <tr class="economia">
+                  <td><span class="punto"></span>Inflación de diciembre 2026</td>
+                  <td><span class="estado cerrada">Cerró el 10/1</span></td>
+                  <td>2,4%</td>
+                  <td class="votos">Lean 2,8% · Martín 2,4% · Pablo 2,1%<br /><span class="resultado">Resultado INDEC: 2,4%</span></td>
+                  <td class="num"><span class="pts ganados">+3</span></td>
+                </tr>
+                <tr class="economia">
+                  <td><span class="punto"></span>Dólar al 30/11/27</td>
+                  <td><span class="estado abierta">31/1 · faltan 11 días</span></td>
+                  <td>$1.650</td>
+                  <td class="votos oculto">🔒 Se ven cuando cierra</td>
+                  <td class="num">Hasta 10</td>
+                </tr>
+                <tr class="economia">
+                  <td><span class="punto"></span>Bitcoin al 30/11/27</td>
+                  <td><span class="estado abierta">31/1 · faltan 11 días</span></td>
+                  <td><span class="pendiente">Sin votar</span></td>
+                  <td class="votos oculto">🔒 Se ven cuando cierra</td>
+                  <td class="num">Hasta 10</td>
+                </tr>
+                <tr class="entretenimiento">
+                  <td><span class="punto"></span>Óscar: mejor película</td>
+                  <td><span class="estado proxima">Abre el 22/1</span></td>
+                  <td>—</td>
+                  <td class="votos oculto">—</td>
+                  <td class="num">Hasta 3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="demo-tabla-pos">
+            <h4>Tabla de posiciones</h4>
+            <ol>
+              <li class="yo"><span>Vos</span><strong>3 pts</strong></li>
+              <li><span>Martín</span><strong>3 pts</strong></li>
+              <li><span>Lean</span><strong>0 pts</strong></li>
+              <li><span>Pablo</span><strong>0 pts</strong></li>
+            </ol>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
