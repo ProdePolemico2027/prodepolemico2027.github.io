@@ -23,7 +23,7 @@
       <a href="#calendario">Calendario</a>
       <a href="#puntos">Puntos</a>
     </nav>
-    <a class="btn chico" href="app.html">Entrar a jugar</a>
+    <span class="btn chico deshabilitado" aria-disabled="true" title="Disponible pronto">Entrar a jugar</span>
   </header>
 
   <main>
@@ -62,9 +62,9 @@
     <section class="bloque" id="reglas">
       <h2>Reglas</h2>
       <ul class="reglas">
-        <li><strong>Votos secretos hasta el cierre.</strong> Nadie ve lo que votaron los demás hasta que cierra la votación. Después se ven todos los pronósticos y los puntos de cada uno.</li>
+        <li><strong>Votos secretos hasta el cierre.</strong> Nadie ve lo que votaron los demás hasta que cierra la votación, para evitar que Lean se copie. Cuando cierra el plazo se ven todos los pronósticos, y cuando se conoce el resultado, se suman los puntos.</li>
         <li><strong>Podés cambiar tu voto</strong> todas las veces que quieras mientras la votación está abierta.</li>
-        <li><strong>Fuera de fecha no se vota.</strong> El sistema no acepta votos después del cierre, ni siquiera del admin.</li>
+        <li><strong>Fuera de fecha no se vota.</strong> El sistema no acepta votos después del cierre, ni siquiera sobornando al admin del juego.</li>
         <li><strong>Resultado oficial:</strong> el admin lo carga cuando se conoce (por ejemplo, el dato de INDEC para la inflación). Los puntos se calculan solos.</li>
         <li><strong>Desempate:</strong> si dos terminan con los mismos puntos, gana quien tenga más aciertos.</li>
         <li><strong>Votaciones bonus:</strong> durante el año pueden aparecer votaciones extra sobre temas del momento.</li>
@@ -102,14 +102,9 @@
       </div>
     </section>
 
-    <section class="bloque cierre">
-      <h2>¿Te sumás?</h2>
-      <p class="suave">Entrá con tu cuenta de Google y avisá en el grupo para que te aprueben.</p>
-      <a class="btn" href="app.html">Entrar a jugar</a>
-    </section>
   </main>
 
-  <footer class="pie">Prode Polémico 2027 · hecho para el grupo</footer>
+  <footer class="pie">© Prode Polémico 2027</footer>
 
   <script type="module" src="js/home.js"></script>
 </body>
