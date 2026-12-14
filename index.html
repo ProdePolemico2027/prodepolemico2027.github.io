@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prode 2027</title>
+  <meta name="description" content="El juego anual de pronósticos: economía, política, deportes y más." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="#/"><span class="marca-icono">🎯</span><span id="nombre-juego">Prode 2027</span></a>
+    <nav id="nav" class="nav" hidden>
+      <a href="#/" data-ruta="">Votar</a>
+      <a href="#/tabla" data-ruta="tabla">Tabla</a>
+      <a href="#/calendario" data-ruta="calendario">Calendario</a>
+      <a href="#/admin" data-ruta="admin" id="nav-admin" hidden>Admin</a>
+    </nav>
+    <div id="usuario" class="usuario"></div>
+  </header>
+
+  <main id="app" class="app">
+    <p class="cargando">Cargando…</p>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-caja" role="dialog" aria-modal="true">
+      <button class="modal-cerrar" id="modal-cerrar" aria-label="Cerrar">×</button>
+      <div id="modal-contenido"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
