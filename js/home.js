@@ -1,7 +1,6 @@
 // Portada: arma calendario, temas y tabla de puntos a partir de las
 // votaciones de seed.js, así la portada siempre coincide con el juego.
 import { SEED } from "./seed.js";
-import { puntajeMaximo } from "./scoring.js";
 
 const TZ = "America/Argentina/Buenos_Aires";
 const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
@@ -21,14 +20,6 @@ const ventana = (q) => (q.abre && q.cierra ? `${corta(fecha(q.abre))} al ${corta
 
 const inflaciones = SEED.filter((q) => q.periodicidad === "Mensual");
 const especiales = SEED.filter((q) => q.periodicidad !== "Mensual");
-const total = SEED.reduce((s, q) => s + puntajeMaximo(q), 0);
-
-// Cifras del hero
-document.getElementById("cifras").innerHTML = [
-  ["+30", "votaciones"],
-  [11, "meses de juego"],
-  [total, "puntos en juego"],
-].map(([n, t]) => `<div class="cifra"><strong>${n}</strong><span>${t}</span></div>`).join("");
 
 // Temas
 const porTema = {};
