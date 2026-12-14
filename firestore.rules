@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firestore para el Prode.
+// Pegalas en: Consola de Firebase → Firestore Database → Reglas → Publicar.
+// El email del admin tiene que coincidir con ADMIN_EMAILS en js/firebase-config.js.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email in ['nalvarez102@gmail.com'];
+    }
+    function isApproved() {
+      let ruta = /databases/$(database)/documents/players/$(request.auth.uid);
+      return signedIn() && exists(ruta) && get(ruta).data.aprobado == true;
+    }
+
+    // Jugadores: cada uno crea su perfil (sin aprobar) y solo el admin aprueba.
+    match /players/{uid} {
+      allow read: if isAdmin() || isApproved() || (signedIn() && request.auth.uid == uid);
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.aprobado == false;
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid && request.resource.data.aprobado == resource.data.aprobado);
+      allow delete: if isAdmin();
+    }
+
+    // Votaciones: las ve cualquiera logueado, solo el admin las crea/edita.
+    match /questions/{qid} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+
+      function pregunta() {
+        return get(/databases/$(database)/documents/questions/$(qid)).data;
+      }
+
+      // Votos: uno por jugador. Se puede votar solo mientras está abierta.
+      // Los votos de los demás se ven recién cuando cierra.
+      match /votes/{uid} {
+        allow read: if isAdmin()
+          || (signedIn() && request.auth.uid == uid)
+          || (isApproved() && pregunta().cierra != null && pregunta().cierra < request.time);
+        allow create, update: if isApproved()
+          && request.auth.uid == uid
+          && pregunta().abre != null && pregunta().cierra != null
+          && request.time >= pregunta().abre
+          && request.time <= pregunta().cierra
+          && request.resource.data.keys().hasOnly(['valor', 'nombre', 'actualizado']);
+        allow delete: if isAdmin();
+      }
+    }
+  }
+}
