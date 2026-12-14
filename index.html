@@ -19,9 +19,9 @@
     <a class="marca" href="./"><span class="marca-icono">🎯</span><span>Prode Polémico 2027</span></a>
     <nav class="nav home-nav">
       <a href="#como">Cómo se juega</a>
+      <a href="#reglas">Reglas</a>
       <a href="#calendario">Calendario</a>
       <a href="#puntos">Puntos</a>
-      <a href="#reglas">Reglas</a>
     </nav>
     <a class="btn chico" href="app.html">Entrar a jugar</a>
   </header>
@@ -32,9 +32,9 @@
       <div class="hero-inner">
         <p class="eyebrow">El juego anual del grupo · enero a noviembre 2027</p>
         <h1>Prode <span class="resalte">Polémico</span> 2027</h1>
-        <p class="bajada">Inflación, dólar, elecciones, Mundiales, Champions y más. Votá cada mes, sumá puntos y peleá la tabla hasta diciembre.</p>
+        <p class="bajada">Inflación, dólar, elecciones, Mundiales, Champions y más.<br />¡Votá cada mes y sumá puntos para ganar el gran premio!</p>
         <div class="acciones-hero">
-          <a class="btn" href="app.html">Entrar con Google</a>
+          <span class="btn deshabilitado" aria-disabled="true" title="Disponible pronto">Entrar con Google</span>
           <a class="btn secundario" href="#como">Cómo se juega</a>
         </div>
         <div class="cifras" id="cifras"></div>
@@ -46,9 +46,9 @@
       <h2>Cómo se juega</h2>
       <div class="pasos">
         <div class="paso"><span class="num">1</span><h3>Entrás con Google</h3><p>Abrís el sitio, entrás con tu cuenta y el admin te aprueba. Una sola vez.</p></div>
-        <div class="paso"><span class="num">2</span><h3>Votás cada mes</h3><p>Todos los meses se adivina la inflación. Además, en algunos meses se suman votaciones especiales: elecciones, finales, Mundiales.</p></div>
+        <div class="paso"><span class="num">2</span><h3>Votás cada mes</h3><p>Se adivina la inflación, además de otros grandes eventos del 2027. Las votaciones se mantienen ocultas para que Lean no se copie.</p></div>
         <div class="paso"><span class="num">3</span><h3>Sumás puntos</h3><p>Cuando se conoce el resultado, el sitio calcula los puntos solo y actualiza la tabla.</p></div>
-        <div class="paso"><span class="num">4</span><h3>Premio en diciembre</h3><p>Las votaciones terminan en noviembre. En la primera o segunda semana de diciembre se entregan los premios.</p></div>
+        <div class="paso"><span class="num">4</span><h3>Un ganador</h3><p>Las votaciones terminan el 30 de noviembre. En diciembre, durante el Evento de Fin de Año, se entrega el premio al ganador.</p></div>
       </div>
     </section>
 
@@ -58,10 +58,22 @@
       <div class="temas" id="lista-temas"></div>
     </section>
 
+    <!-- Reglas -->
+    <section class="bloque" id="reglas">
+      <h2>Reglas</h2>
+      <ul class="reglas">
+        <li><strong>Votos secretos hasta el cierre.</strong> Nadie ve lo que votaron los demás hasta que cierra la votación. Después se ven todos los pronósticos y los puntos de cada uno.</li>
+        <li><strong>Podés cambiar tu voto</strong> todas las veces que quieras mientras la votación está abierta.</li>
+        <li><strong>Fuera de fecha no se vota.</strong> El sistema no acepta votos después del cierre, ni siquiera del admin.</li>
+        <li><strong>Resultado oficial:</strong> el admin lo carga cuando se conoce (por ejemplo, el dato de INDEC para la inflación). Los puntos se calculan solos.</li>
+        <li><strong>Desempate:</strong> si dos terminan con los mismos puntos, gana quien tenga más aciertos.</li>
+        <li><strong>Votaciones bonus:</strong> durante el año pueden aparecer votaciones extra sobre temas del momento.</li>
+      </ul>
+    </section>
+
     <!-- Calendario -->
     <section class="bloque" id="calendario">
       <h2>Calendario 2027</h2>
-      <p class="suave">Cada votación tiene una ventana: se abre, se puede cambiar el voto las veces que quieras y se cierra antes de que se conozca el resultado.</p>
       <div class="meses" id="meses"></div>
     </section>
 
@@ -88,26 +100,6 @@
           <p class="ejemplo">Resultado exacto: 3 pts · Solo el campeón: 1 pt</p>
         </div>
       </div>
-      <div class="tabla-puntos card scroll-x">
-        <table class="tabla">
-          <thead><tr><th>Votación</th><th>Cuándo se vota</th><th class="num">Máx.</th></tr></thead>
-          <tbody id="tabla-puntos"></tbody>
-          <tfoot><tr><td colspan="2"><strong>Total en juego</strong></td><td class="num total" id="total-puntos"></td></tr></tfoot>
-        </table>
-      </div>
-    </section>
-
-    <!-- Reglas -->
-    <section class="bloque" id="reglas">
-      <h2>Reglas</h2>
-      <ul class="reglas">
-        <li><strong>Votos secretos hasta el cierre.</strong> Nadie ve lo que votaron los demás hasta que cierra la votación. Después se ven todos los pronósticos y los puntos de cada uno.</li>
-        <li><strong>Podés cambiar tu voto</strong> todas las veces que quieras mientras la votación está abierta.</li>
-        <li><strong>Fuera de fecha no se vota.</strong> El sistema no acepta votos después del cierre, ni siquiera del admin.</li>
-        <li><strong>Resultado oficial:</strong> el admin lo carga cuando se conoce (por ejemplo, el dato de INDEC para la inflación). Los puntos se calculan solos.</li>
-        <li><strong>Desempate:</strong> si dos terminan con los mismos puntos, gana quien tenga más aciertos.</li>
-        <li><strong>Votaciones bonus:</strong> durante el año pueden aparecer votaciones extra sobre temas del momento.</li>
-      </ul>
     </section>
 
     <section class="bloque cierre">
