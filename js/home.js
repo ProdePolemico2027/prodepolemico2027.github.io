@@ -8,9 +8,9 @@ const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "
 const ICONOS = { "Economía": "📈", "Deportes": "🏆", "Política": "🗳️", "Entretenimiento": "🎬", "Otros": "✨" };
 const DESC_TEMAS = {
   "Economía": "Inflación de cada mes, dólar y Bitcoin a fin de noviembre.",
-  "Deportes": "Fútbol argentino, Champions, Libertadores, F1 y los Mundiales de fútbol femenino, básquet y rugby.",
+  "Deportes": "Fútbol argentino, Champions, Libertadores y otros grandes eventos.",
   "Política": "Presidenciales de Argentina y Francia, y las elecciones en Italia.",
-  "Entretenimiento": "El Óscar a mejor película.",
+  "Entretenimiento": "La mejor película y el mejor videojuego.",
 };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -25,7 +25,7 @@ const total = SEED.reduce((s, q) => s + puntajeMaximo(q), 0);
 
 // Cifras del hero
 document.getElementById("cifras").innerHTML = [
-  [SEED.length, "votaciones"],
+  ["+30", "votaciones"],
   [11, "meses de juego"],
   [total, "puntos en juego"],
 ].map(([n, t]) => `<div class="cifra"><strong>${n}</strong><span>${t}</span></div>`).join("");
@@ -37,7 +37,6 @@ document.getElementById("lista-temas").innerHTML = Object.entries(porTema).map((
   <div class="tema-card">
     <div class="tema-cabeza"><span class="tema-icono">${ICONOS[tema] || "•"}</span><span class="tag tema ${esc(tema)}">${esc(tema)}</span></div>
     <p>${esc(DESC_TEMAS[tema] || "")}</p>
-    <p class="suave chico">${qs.length} votaciones · hasta ${qs.reduce((s, q) => s + puntajeMaximo(q), 0)} pts</p>
   </div>`).join("");
 
 // Calendario: un bloque por mes con la inflación + lo especial que cierra ese mes
@@ -65,9 +64,3 @@ if (grupos[99]) {
 }
 meses.push(`<div class="mes-card premio"><h3>Diciembre</h3><p>🏅 Entrega de premios</p></div>`);
 document.getElementById("meses").innerHTML = meses.join("");
-
-// Tabla de puntos
-const filaInfl = `<tr><td>Inflación mensual <span class="suave chico">(× 11 meses)</span></td><td>Del 1 al 10 de cada mes</td><td class="num">${inflaciones.reduce((s, q) => s + puntajeMaximo(q), 0)}</td></tr>`;
-document.getElementById("tabla-puntos").innerHTML = filaInfl + especiales.map((q) => `
-  <tr><td>${esc(q.nombre)}</td><td>${q.cierra ? MESES[mesDe(fecha(q.cierra)) - 1] : "A confirmar"}</td><td class="num">${puntajeMaximo(q)}</td></tr>`).join("");
-document.getElementById("total-puntos").textContent = total;
