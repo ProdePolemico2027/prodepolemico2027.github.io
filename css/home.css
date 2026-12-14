@@ -63,3 +63,5 @@ section[id] { scroll-margin-top: 80px; }
   .cifra { min-width: 100px; padding: 0.7rem 1rem; }
   .cifra strong { font-size: 1.6rem; }
 }
+
+.btn.deshabilitado { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
