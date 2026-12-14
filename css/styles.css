@@ -1,3 +1,5 @@
+[hidden] { display: none !important; }
+
 :root {
   --fondo: #0f1222;
   --panel: #181c33;
