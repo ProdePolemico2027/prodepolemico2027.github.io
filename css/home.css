@@ -4,15 +4,15 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem 3rem; }
 .home-nav { justify-content: center; }
 section[id] { scroll-margin-top: 80px; }
 
-.hero-home { text-align: center; padding: 4.5rem 0 3rem; }
-.hero-inner { max-width: 720px; margin: 0 auto; }
+.hero-home { text-align: center; padding: 1.6rem 0 2.4rem; }
+.hero-inner { max-width: 1000px; margin: 0 auto; }
 .eyebrow { color: var(--acento); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 0.8rem; }
 .hero-home h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.05; margin-bottom: 0.4em; }
 .resalte {
   background: linear-gradient(90deg, var(--acento-2), #ff8fab);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.bajada { color: var(--suave); font-size: 1.12rem; max-width: 560px; margin: 0 auto 1.6rem; }
+.bajada { color: var(--suave); font-size: 1.12rem; margin: 1.2rem auto 0; white-space: nowrap; }
 .acciones-hero { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
 .cifras { display: flex; gap: 1rem; justify-content: center; margin-top: 2.4rem; flex-wrap: wrap; }
 .cifra { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; padding: 0.9rem 1.4rem; min-width: 140px; }
@@ -59,7 +59,7 @@ section[id] { scroll-margin-top: 80px; }
 
 @media (max-width: 640px) {
   .home-nav { justify-content: flex-start; }
-  .hero-home { padding: 2.5rem 0 2rem; }
+  .hero-home { padding: 1.2rem 0 1.8rem; }
   .cifra { min-width: 100px; padding: 0.7rem 1rem; }
   .cifra strong { font-size: 1.6rem; }
 }
@@ -91,7 +91,8 @@ section[id] { scroll-margin-top: 80px; }
 .demo-pos { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 0.5rem 0.9rem; text-align: center; }
 .demo-pos span, .demo-pos small { display: block; color: var(--suave); font-size: 0.75rem; }
 .demo-pos strong { font-family: "Space Grotesk"; font-size: 1.4rem; color: var(--acento-2); }
-.demo-tabla { min-width: 640px; }
+.demo-tabla { min-width: 560px; }
+.demo-tabla th, .demo-tabla td { padding: 0.55rem 0.45rem; }
 .demo-tabla td { vertical-align: top; font-size: 0.9rem; }
 .demo-tabla .punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 0.5rem; vertical-align: middle; }
 .demo-tabla .votos { color: var(--suave); font-size: 0.85rem; }
@@ -109,3 +110,25 @@ section[id] { scroll-margin-top: 80px; }
 .demo-tabla-pos li span { display: inline-block; min-width: 120px; }
 .demo-tabla-pos li strong { color: var(--suave); font-weight: 600; }
 .demo-tabla-pos li.yo span, .demo-tabla-pos li.yo strong { color: var(--acento); }
+
+/* Portada, reglas con ícono, ejemplo en dos columnas */
+.portada { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--borde); box-shadow: var(--sombra); }
+.reglas-grid { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 2rem; align-items: center; }
+.reglas-icono { width: 100%; max-width: 200px; height: auto; justify-self: center; }
+.demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 1.4rem; align-items: start; }
+.demo-grid .demo-tabla-pos { margin-top: 0; max-width: none; background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 0.9rem 1rem; }
+.demo-grid .demo-tabla-pos li span { min-width: 0; }
+.demo-grid .demo-tabla-pos li { display: list-item; }
+.demo-grid .demo-tabla-pos li strong { float: right; }
+.votos-lista { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.1rem 0.9rem; }
+.votos-lista li { display: flex; justify-content: space-between; gap: 0.4rem; }
+.votos-lista b { font-weight: 500; color: var(--texto); font-variant-numeric: tabular-nums; }
+.votos-lista li.acierto b, .votos-lista li.acierto span { color: var(--ok); font-weight: 600; }
+@media (max-width: 900px) {
+  .bajada { white-space: normal; }
+  .demo-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .reglas-grid { grid-template-columns: 1fr; }
+  .reglas-icono { display: none; }
+}
