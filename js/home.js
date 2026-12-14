@@ -39,7 +39,10 @@ document.getElementById("lista-temas").innerHTML = Object.entries(porTema).map((
     <p>${esc(DESC_TEMAS[tema] || "")}</p>
   </div>`).join("");
 
-// Calendario: un bloque por mes con la inflación + lo especial que cierra ese mes
+// Calendario: un bloque por mes; cada votación en su recuadro, con el color de su tema
+const CLASE_TEMA = { "Economía": "economia", "Deportes": "deportes", "Política": "politica", "Entretenimiento": "entretenimiento" };
+const item = (q, detalle) => `<li class="cal-item ${CLASE_TEMA[q.tema] || "otros"}"><span class="cal-nombre">${esc(q.nombre)}</span><span class="cal-fecha">${detalle}</span></li>`;
+
 const grupos = {};
 especiales.forEach((q) => {
   const k = q.cierra ? mesDe(fecha(q.cierra)) : 99;
@@ -48,19 +51,12 @@ especiales.forEach((q) => {
 const meses = [];
 for (let m = 1; m <= 11; m++) {
   const infl = inflaciones.find((q) => mesDe(fecha(q.cierra)) === m);
-  const extra = grupos[m] || [];
-  meses.push(`<div class="mes-card ${extra.length ? "con-extra" : ""}">
-    <h3>${MESES[m - 1]}</h3>
-    <ul>
-      ${infl ? `<li class="mensual"><span>${esc(infl.nombre)}</span><span class="suave chico">${ventana(infl)}</span></li>` : ""}
-      ${extra.map((q) => `<li><span>${esc(q.nombre)}</span><span class="suave chico">${ventana(q)}</span></li>`).join("")}
-    </ul>
-  </div>`);
+  const lista = [infl, ...(grupos[m] || [])].filter(Boolean);
+  meses.push(`<div class="mes-card"><h3>${MESES[m - 1]}</h3><ul>${lista.map((q) => item(q, ventana(q))).join("")}</ul></div>`);
 }
 if (grupos[99]) {
-  meses.push(`<div class="mes-card con-extra"><h3>Fecha a confirmar</h3><ul>
-    ${grupos[99].map((q) => `<li><span>${esc(q.nombre)}</span><span class="suave chico">${esc(q.descripcion)}</span></li>`).join("")}
-  </ul></div>`);
+  meses.push(`<div class="mes-card"><h3>Fecha a confirmar</h3><ul>${grupos[99].map((q) => item(q, "Fecha a confirmar")).join("")}</ul></div>`);
 }
-meses.push(`<div class="mes-card premio"><h3>Diciembre</h3><p>🏅 Entrega de premios</p></div>`);
+const temasUsados = Object.keys(CLASE_TEMA).filter((t) => SEED.some((q) => q.tema === t));
+document.getElementById("leyenda").innerHTML = temasUsados.map((t) => `<span class="ley ${CLASE_TEMA[t]}">${esc(t)}</span>`).join("");
 document.getElementById("meses").innerHTML = meses.join("");
