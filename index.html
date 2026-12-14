@@ -3,39 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Prode 2027</title>
-  <meta name="description" content="El juego anual de pronósticos: economía, política, deportes y más." />
+  <title>Prode Polémico 2027</title>
+  <meta name="description" content="El juego anual de pronósticos del grupo: inflación, dólar, elecciones, Mundiales, Champions y más." />
+  <meta property="og:title" content="Prode Polémico 2027" />
+  <meta property="og:description" content="Inflación, dólar, elecciones, Mundiales y más. Votá cada mes, sumá puntos y peleá la tabla hasta diciembre." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/home.css" />
 </head>
 <body>
   <header class="top">
-    <a class="marca" href="#/"><span class="marca-icono">🎯</span><span id="nombre-juego">Prode 2027</span></a>
-    <nav id="nav" class="nav" hidden>
-      <a href="#/" data-ruta="">Votar</a>
-      <a href="#/tabla" data-ruta="tabla">Tabla</a>
-      <a href="#/calendario" data-ruta="calendario">Calendario</a>
-      <a href="#/admin" data-ruta="admin" id="nav-admin" hidden>Admin</a>
+    <a class="marca" href="./"><span class="marca-icono">🎯</span><span>Prode Polémico 2027</span></a>
+    <nav class="nav home-nav">
+      <a href="#como">Cómo se juega</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#puntos">Puntos</a>
+      <a href="#reglas">Reglas</a>
     </nav>
-    <div id="usuario" class="usuario"></div>
+    <a class="btn chico" href="app.html">Entrar a jugar</a>
   </header>
 
-  <main id="app" class="app">
-    <p class="cargando">Cargando…</p>
+  <main>
+    <!-- Hero -->
+    <section class="hero-home">
+      <div class="hero-inner">
+        <p class="eyebrow">El juego anual del grupo · enero a noviembre 2027</p>
+        <h1>Prode <span class="resalte">Polémico</span> 2027</h1>
+        <p class="bajada">Inflación, dólar, elecciones, Mundiales, Champions y más. Votá cada mes, sumá puntos y peleá la tabla hasta diciembre.</p>
+        <div class="acciones-hero">
+          <a class="btn" href="app.html">Entrar con Google</a>
+          <a class="btn secundario" href="#como">Cómo se juega</a>
+        </div>
+        <div class="cifras" id="cifras"></div>
+      </div>
+    </section>
+
+    <!-- Cómo se juega -->
+    <section class="bloque" id="como">
+      <h2>Cómo se juega</h2>
+      <div class="pasos">
+        <div class="paso"><span class="num">1</span><h3>Entrás con Google</h3><p>Abrís el sitio, entrás con tu cuenta y el admin te aprueba. Una sola vez.</p></div>
+        <div class="paso"><span class="num">2</span><h3>Votás cada mes</h3><p>Todos los meses se adivina la inflación. Además, en algunos meses se suman votaciones especiales: elecciones, finales, Mundiales.</p></div>
+        <div class="paso"><span class="num">3</span><h3>Sumás puntos</h3><p>Cuando se conoce el resultado, el sitio calcula los puntos solo y actualiza la tabla.</p></div>
+        <div class="paso"><span class="num">4</span><h3>Premio en diciembre</h3><p>Las votaciones terminan en noviembre. En la primera o segunda semana de diciembre se entregan los premios.</p></div>
+      </div>
+    </section>
+
+    <!-- Qué se vota -->
+    <section class="bloque" id="temas">
+      <h2>Qué se vota</h2>
+      <div class="temas" id="lista-temas"></div>
+    </section>
+
+    <!-- Calendario -->
+    <section class="bloque" id="calendario">
+      <h2>Calendario 2027</h2>
+      <p class="suave">Cada votación tiene una ventana: se abre, se puede cambiar el voto las veces que quieras y se cierra antes de que se conozca el resultado.</p>
+      <div class="meses" id="meses"></div>
+    </section>
+
+    <!-- Puntos -->
+    <section class="bloque" id="puntos">
+      <h2>Cómo se suman puntos</h2>
+      <div class="tipos">
+        <div class="tipo">
+          <h3>🔢 Números</h3>
+          <p class="suave">Inflación, dólar, Bitcoin, puntos de Colapinto.</p>
+          <p>Si le pegás exacto, sumás el puntaje completo. Si nadie acierta, se llevan puntos quienes más se acercaron.</p>
+          <p class="ejemplo">Inflación: 3 pts exacto · 1 pt al más cercano<br />Dólar y Bitcoin al 30/11: 10 pts exacto (redondeado a la decena) · 3 pts al más cercano</p>
+        </div>
+        <div class="tipo">
+          <h3>🏆 Opciones</h3>
+          <p class="suave">Campeones, elecciones, hasta dónde llega Argentina.</p>
+          <p>Elegís una opción. Si acertás, sumás los puntos.</p>
+          <p class="ejemplo">Apuestas largas (tabla anual, Copa Argentina, F1): 10 pts<br />Eventos del año (Mundiales, finales, elecciones): 3 pts</p>
+        </div>
+        <div class="tipo">
+          <h3>⚽ Marcador</h3>
+          <p class="suave">Final de la Champions.</p>
+          <p>Ponés el resultado y quién sale campeón (cuentan los penales).</p>
+          <p class="ejemplo">Resultado exacto: 3 pts · Solo el campeón: 1 pt</p>
+        </div>
+      </div>
+      <div class="tabla-puntos card scroll-x">
+        <table class="tabla">
+          <thead><tr><th>Votación</th><th>Cuándo se vota</th><th class="num">Máx.</th></tr></thead>
+          <tbody id="tabla-puntos"></tbody>
+          <tfoot><tr><td colspan="2"><strong>Total en juego</strong></td><td class="num total" id="total-puntos"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reglas -->
+    <section class="bloque" id="reglas">
+      <h2>Reglas</h2>
+      <ul class="reglas">
+        <li><strong>Votos secretos hasta el cierre.</strong> Nadie ve lo que votaron los demás hasta que cierra la votación. Después se ven todos los pronósticos y los puntos de cada uno.</li>
+        <li><strong>Podés cambiar tu voto</strong> todas las veces que quieras mientras la votación está abierta.</li>
+        <li><strong>Fuera de fecha no se vota.</strong> El sistema no acepta votos después del cierre, ni siquiera del admin.</li>
+        <li><strong>Resultado oficial:</strong> el admin lo carga cuando se conoce (por ejemplo, el dato de INDEC para la inflación). Los puntos se calculan solos.</li>
+        <li><strong>Desempate:</strong> si dos terminan con los mismos puntos, gana quien tenga más aciertos.</li>
+        <li><strong>Votaciones bonus:</strong> durante el año pueden aparecer votaciones extra sobre temas del momento.</li>
+      </ul>
+    </section>
+
+    <section class="bloque cierre">
+      <h2>¿Te sumás?</h2>
+      <p class="suave">Entrá con tu cuenta de Google y avisá en el grupo para que te aprueben.</p>
+      <a class="btn" href="app.html">Entrar a jugar</a>
+    </section>
   </main>
 
-  <div id="modal" class="modal" hidden>
-    <div class="modal-caja" role="dialog" aria-modal="true">
-      <button class="modal-cerrar" id="modal-cerrar" aria-label="Cerrar">×</button>
-      <div id="modal-contenido"></div>
-    </div>
-  </div>
+  <footer class="pie">Prode Polémico 2027 · hecho para el grupo</footer>
 
-  <div id="toast" class="toast" hidden></div>
-
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>
