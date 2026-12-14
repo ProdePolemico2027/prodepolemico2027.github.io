@@ -65,3 +65,16 @@ section[id] { scroll-margin-top: 80px; }
 }
 
 .btn.deshabilitado { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+/* Calendario: cada votación en su recuadro, coloreada por tema */
+.leyenda { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.4rem 0 0.2rem; }
+.ley { font-size: 0.8rem; padding: 0.2rem 0.65rem 0.2rem 0.55rem; border-radius: 999px; border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--texto); }
+.mes-card ul { gap: 0.45rem; }
+.cal-item { --c: var(--otros); border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 11%, #0d1020); border-radius: 8px; padding: 0.5rem 0.65rem; }
+.cal-nombre { font-size: 0.9rem; color: var(--texto); }
+.cal-fecha { font-size: 0.78rem; color: var(--suave); }
+.economia { --c: var(--economia); }
+.deportes { --c: var(--deportes); }
+.politica { --c: var(--politica); }
+.entretenimiento { --c: var(--entretenimiento); }
+.otros { --c: var(--otros); }
