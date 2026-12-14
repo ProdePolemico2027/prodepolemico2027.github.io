@@ -38,15 +38,15 @@ export const SEED = [
   ...inflaciones(),
   {
     id: "dolar-30-11", nombre: "Dólar al 30/11", tema: "Economía", periodicidad: "Anual",
-    descripcion: "Dólar oficial a fin de noviembre (redondeado a la decena). Se vota hasta el 28/02.",
+    descripcion: "Dólar oficial a fin de noviembre (redondeado a la decena). Se vota hasta el 31/01.",
     tipo: "numero", unidad: "$", paso: 10, puntos: { exacto: 10, cercano: 3 },
-    abre: desde(2027, 1, 1), cierra: hasta(2027, 2, 28), orden: 210,
+    abre: desde(2027, 1, 1), cierra: hasta(2027, 1, 31), orden: 210,
   },
   {
     id: "bitcoin-30-11", nombre: "Bitcoin al 30/11", tema: "Economía", periodicidad: "Anual",
-    descripcion: "Precio del Bitcoin en USD a fin de noviembre (redondeado a la decena). Se vota hasta el 28/02.",
+    descripcion: "Precio del Bitcoin en USD a fin de noviembre (redondeado a la decena). Se vota hasta el 31/01.",
     tipo: "numero", unidad: "US$", paso: 10, puntos: { exacto: 10, cercano: 3 },
-    abre: desde(2027, 1, 1), cierra: hasta(2027, 2, 28), orden: 220,
+    abre: desde(2027, 1, 1), cierra: hasta(2027, 1, 31), orden: 220,
   },
   {
     id: "tabla-anual", nombre: "Fútbol argentino: campeón de la tabla anual", tema: "Deportes", periodicidad: "Anual",
@@ -89,6 +89,12 @@ export const SEED = [
     descripcion: "Quién gana la presidencia. Se vota una sola vez, antes de la primera vuelta (18/04).",
     tipo: "opcion", opciones: [], puntos: { acierto: 3 },
     abre: desde(2027, 4, 1), cierra: hasta(2027, 4, 17), orden: 410,
+  },
+  {
+    id: "bafta-juego", nombre: "BAFTA Games Awards: mejor juego", tema: "Entretenimiento", periodicidad: "Evento",
+    descripcion: "Qué videojuego gana el BAFTA a mejor juego. Se vota con los nominados ya anunciados (11/03), hasta el 13/04. La ceremonia es el 14/04 en Londres.",
+    tipo: "opcion", opciones: [], puntos: { acierto: 3 },
+    abre: desde(2027, 3, 12), cierra: hasta(2027, 4, 13), orden: 420,
   },
   {
     id: "champions", nombre: "Champions League: campeón", tema: "Deportes", periodicidad: "Evento",
