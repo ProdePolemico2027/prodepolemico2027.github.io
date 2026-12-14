@@ -14,4 +14,4 @@ export const firebaseConfig = {
 export const ADMIN_EMAILS = ["nalvarez102@gmail.com"];
 
 // Nombre del juego que se muestra arriba.
-export const NOMBRE_JUEGO = "Prode 2027";
+export const NOMBRE_JUEGO = "Prode Polémico 2027";
