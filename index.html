@@ -32,12 +32,8 @@
       <div class="hero-inner">
         <p class="eyebrow">El juego anual del grupo · enero a noviembre 2027</p>
         <h1>Prode <span class="resalte">Polémico</span> 2027</h1>
-        <p class="bajada">Inflación, dólar, elecciones, Mundiales, Champions y más.<br />¡Votá cada mes y sumá puntos para ganar el gran premio!</p>
-        <div class="acciones-hero">
-          <span class="btn deshabilitado" aria-disabled="true" title="Disponible pronto">Entrar con Google</span>
-          <a class="btn secundario" href="#como">Cómo se juega</a>
-        </div>
-        <div class="cifras" id="cifras"></div>
+        <img class="portada" src="img/portada.jpg" alt="Ilustración del grupo como caricaturas alrededor de una mesa de bar" />
+        <p class="bajada">Inflación, dólar, elecciones, Mundiales, Champions y más. ¡Votá cada mes y sumá puntos para ganar el gran premio!</p>
       </div>
     </section>
 
@@ -61,6 +57,7 @@
     <!-- Reglas -->
     <section class="bloque" id="reglas">
       <h2>Reglas</h2>
+      <div class="reglas-grid">
       <ul class="reglas">
         <li><strong>Votos secretos hasta el cierre.</strong> Nadie ve lo que votaron los demás hasta que cierra la votación. Cuando cierra el plazo se ven todos los pronósticos, y cuando se conoce el resultado, se suman los puntos.</li>
         <li><strong>Podés cambiar tu voto</strong> todas las veces que quieras mientras la votación está abierta.</li>
@@ -70,6 +67,8 @@
         <li><strong>Desempate:</strong> si dos o más terminan con los mismos puntos, gana quien tenga más aciertos.</li>
         <li><strong>Votaciones bonus:</strong> durante el año pueden aparecer votaciones extra sobre temas del momento.</li>
       </ul>
+      <img class="reglas-icono" src="img/reglas.png" alt="" aria-hidden="true" />
+      </div>
     </section>
 
     <!-- Calendario -->
@@ -82,7 +81,6 @@
     <!-- Ejemplo -->
     <section class="bloque" id="ejemplo">
       <h2>Así se ve el juego</h2>
-      <p class="suave">Un ejemplo de lo que verías al entrar el 20 de enero. Los nombres y los números son inventados.</p>
       <div class="demo">
         <div class="demo-barra"><span></span><span></span><span></span><em>prodepolemico2027.github.io</em></div>
         <div class="demo-cuerpo">
@@ -93,6 +91,7 @@
             </div>
             <div class="demo-pos"><span>Tu posición</span><strong>1.º</strong><small>3 pts · empatado</small></div>
           </div>
+          <div class="demo-grid">
           <div class="scroll-x">
             <table class="tabla demo-tabla">
               <thead><tr><th>Votación</th><th>Cierra</th><th>Tu voto</th><th>Qué votaron los demás</th><th class="num">Puntos</th></tr></thead>
@@ -101,7 +100,7 @@
                   <td><span class="punto"></span>Inflación de diciembre 2026</td>
                   <td><span class="estado cerrada">Cerró el 10/1</span></td>
                   <td>2,4%</td>
-                  <td class="votos">Lean 2,8% · Martín 2,4% · Pablo 2,1%<br /><span class="resultado">Resultado INDEC: 2,4%</span></td>
+                  <td class="votos"><ul class="votos-lista"><li><span>Lean</span><b>2,8%</b></li><li class="acierto"><span>Martín</span><b>2,4%</b></li><li><span>Mauri</span><b>2,6%</b></li><li><span>Pato</span><b>2,2%</b></li><li><span>Tom</span><b>2,5%</b></li><li><span>Cris</span><b>3,0%</b></li><li><span>Mati</span><b>2,3%</b></li><li><span>Joaco</span><b>2,1%</b></li></ul><span class="resultado">Resultado INDEC: 2,4%</span></td>
                   <td class="num"><span class="pts ganados">+3</span></td>
                 </tr>
                 <tr class="economia">
@@ -118,13 +117,6 @@
                   <td class="votos oculto">🔒 Se ven cuando cierra</td>
                   <td class="num">Hasta 10</td>
                 </tr>
-                <tr class="entretenimiento">
-                  <td><span class="punto"></span>Óscar: mejor película</td>
-                  <td><span class="estado proxima">Abre el 22/1</span></td>
-                  <td>—</td>
-                  <td class="votos oculto">—</td>
-                  <td class="num">Hasta 3</td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -133,9 +125,15 @@
             <ol>
               <li class="yo"><span>Vos</span><strong>3 pts</strong></li>
               <li><span>Martín</span><strong>3 pts</strong></li>
+              <li><span>Cris</span><strong>0 pts</strong></li>
+              <li><span>Joaco</span><strong>0 pts</strong></li>
               <li><span>Lean</span><strong>0 pts</strong></li>
-              <li><span>Pablo</span><strong>0 pts</strong></li>
+              <li><span>Mati</span><strong>0 pts</strong></li>
+              <li><span>Mauri</span><strong>0 pts</strong></li>
+              <li><span>Pato</span><strong>0 pts</strong></li>
+              <li><span>Tom</span><strong>0 pts</strong></li>
             </ol>
+          </div>
           </div>
         </div>
       </div>
