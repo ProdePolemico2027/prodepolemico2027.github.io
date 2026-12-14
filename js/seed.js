@@ -37,13 +37,13 @@ function inflaciones() {
 export const SEED = [
   ...inflaciones(),
   {
-    id: "dolar-30-11", nombre: "Dólar al 30/11", tema: "Economía", periodicidad: "Anual",
+    id: "dolar-30-11", nombre: "Dólar al 30/11/27", tema: "Economía", periodicidad: "Anual",
     descripcion: "Dólar oficial a fin de noviembre (redondeado a la decena). Se vota hasta el 31/01.",
     tipo: "numero", unidad: "$", paso: 10, puntos: { exacto: 10, cercano: 3 },
     abre: desde(2027, 1, 1), cierra: hasta(2027, 1, 31), orden: 210,
   },
   {
-    id: "bitcoin-30-11", nombre: "Bitcoin al 30/11", tema: "Economía", periodicidad: "Anual",
+    id: "bitcoin-30-11", nombre: "Bitcoin al 30/11/27", tema: "Economía", periodicidad: "Anual",
     descripcion: "Precio del Bitcoin en USD a fin de noviembre (redondeado a la decena). Se vota hasta el 31/01.",
     tipo: "numero", unidad: "US$", paso: 10, puntos: { exacto: 10, cercano: 3 },
     abre: desde(2027, 1, 1), cierra: hasta(2027, 1, 31), orden: 220,
