@@ -21,7 +21,6 @@
       <a href="#como">Cómo se juega</a>
       <a href="#reglas">Reglas</a>
       <a href="#calendario">Calendario</a>
-      <a href="#puntos">Puntos</a>
     </nav>
     <span class="btn chico deshabilitado" aria-disabled="true" title="Disponible pronto">Entrar a jugar</span>
   </header>
@@ -66,6 +65,8 @@
         <li><strong>Podés cambiar tu voto</strong> todas las veces que quieras mientras la votación está abierta.</li>
         <li><strong>Fuera de fecha no se vota.</strong> El sistema no acepta votos después del cierre, ni siquiera sobornando al admin del juego.</li>
         <li><strong>Resultado oficial:</strong> el admin lo carga cuando se conoce (por ejemplo, el dato de INDEC para la inflación). Los puntos se calculan solos.</li>
+        <li><strong>Pronósticos con números</strong> (inflación, dólar, Bitcoin, puntos de Colapinto): el acierto exacto suma el puntaje completo, 3 pts en la inflación y 10 pts en las apuestas anuales. Si nadie acierta, se llevan puntos quienes más se acercaron.</li>
+        <li><strong>Pronósticos con opciones</strong> (campeones, elecciones, hasta dónde llega Argentina): las apuestas largas (tabla anual, Copa Argentina, F1) valen 10 pts y los eventos del año, 3 pts. En la final de la Champions, el resultado exacto vale 3 pts y acertar solo el campeón, 1 pt.</li>
         <li><strong>Desempate:</strong> si dos terminan con los mismos puntos, gana quien tenga más aciertos.</li>
         <li><strong>Votaciones bonus:</strong> durante el año pueden aparecer votaciones extra sobre temas del momento.</li>
       </ul>
@@ -74,33 +75,7 @@
     <!-- Calendario -->
     <section class="bloque" id="calendario">
       <h2>Calendario 2027</h2>
-      <div class="leyenda" id="leyenda"></div>
       <div class="meses" id="meses"></div>
-    </section>
-
-    <!-- Puntos -->
-    <section class="bloque" id="puntos">
-      <h2>Cómo se suman puntos</h2>
-      <div class="tipos">
-        <div class="tipo">
-          <h3>🔢 Números</h3>
-          <p class="suave">Inflación, dólar, Bitcoin, puntos de Colapinto.</p>
-          <p>Si le pegás exacto, sumás el puntaje completo. Si nadie acierta, se llevan puntos quienes más se acercaron.</p>
-          <p class="ejemplo">Inflación: 3 pts exacto · 1 pt al más cercano<br />Dólar y Bitcoin al 30/11: 10 pts exacto (redondeado a la decena) · 3 pts al más cercano</p>
-        </div>
-        <div class="tipo">
-          <h3>🏆 Opciones</h3>
-          <p class="suave">Campeones, elecciones, hasta dónde llega Argentina.</p>
-          <p>Elegís una opción. Si acertás, sumás los puntos.</p>
-          <p class="ejemplo">Apuestas largas (tabla anual, Copa Argentina, F1): 10 pts<br />Eventos del año (Mundiales, finales, elecciones): 3 pts</p>
-        </div>
-        <div class="tipo">
-          <h3>⚽ Marcador</h3>
-          <p class="suave">Final de la Champions.</p>
-          <p>Ponés el resultado y quién sale campeón (cuentan los penales).</p>
-          <p class="ejemplo">Resultado exacto: 3 pts · Solo el campeón: 1 pt</p>
-        </div>
-      </div>
     </section>
 
   </main>
