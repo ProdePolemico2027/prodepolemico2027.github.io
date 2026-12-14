@@ -7,7 +7,7 @@ const TZ = "America/Argentina/Buenos_Aires";
 const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 const ICONOS = { "Economía": "📈", "Deportes": "🏆", "Política": "🗳️", "Entretenimiento": "🎬", "Otros": "✨" };
 const DESC_TEMAS = {
-  "Economía": "Inflación de cada mes, dólar y Bitcoin a fin de noviembre.",
+  "Economía": "Inflación de cada mes, dólar y Bitcoin.",
   "Deportes": "Fútbol argentino, Champions, Libertadores y otros grandes eventos.",
   "Política": "Presidenciales de Argentina y Francia, y las elecciones en Italia.",
   "Entretenimiento": "La mejor película y el mejor videojuego.",
@@ -43,6 +43,28 @@ document.getElementById("lista-temas").innerHTML = Object.entries(porTema).map((
 const CLASE_TEMA = { "Economía": "economia", "Deportes": "deportes", "Política": "politica", "Entretenimiento": "entretenimiento" };
 const item = (q, detalle) => `<li class="cal-item ${CLASE_TEMA[q.tema] || "otros"}"><span class="cal-nombre">${esc(q.nombre)}</span><span class="cal-fecha">${detalle}</span></li>`;
 
+// En la portada, algunas votaciones que van juntas se muestran en un solo recuadro
+const UNIFICAR = {
+  "f1-piloto": "F1: piloto y equipo campeón",
+  "f1-equipo": "F1: piloto y equipo campeón",
+  "mundial-fem-campeon": "Mundial femenino: campeón y hasta qué instancia llega Argentina",
+  "mundial-fem-argentina": "Mundial femenino: campeón y hasta qué instancia llega Argentina",
+  "basquet-campeon": "Mundial de básquet: campeón y hasta qué instancia llega Argentina",
+  "basquet-argentina": "Mundial de básquet: campeón y hasta qué instancia llega Argentina",
+  "rugby-campeon": "Mundial de rugby: campeón y hasta qué instancia llega Argentina",
+  "rugby-pumas": "Mundial de rugby: campeón y hasta qué instancia llega Argentina",
+};
+const unificar = (lista) => {
+  const vistos = new Set();
+  return lista.flatMap((q) => {
+    const nombre = UNIFICAR[q.id];
+    if (!nombre) return [q];
+    if (vistos.has(nombre)) return [];
+    vistos.add(nombre);
+    return [{ ...q, nombre }];
+  });
+};
+
 const grupos = {};
 especiales.forEach((q) => {
   const k = q.cierra ? mesDe(fecha(q.cierra)) : 99;
@@ -51,7 +73,7 @@ especiales.forEach((q) => {
 const meses = [];
 for (let m = 1; m <= 11; m++) {
   const infl = inflaciones.find((q) => mesDe(fecha(q.cierra)) === m);
-  const lista = [infl, ...(grupos[m] || [])].filter(Boolean);
+  const lista = unificar([infl, ...(grupos[m] || [])].filter(Boolean));
   meses.push(`<div class="mes-card"><h3>${MESES[m - 1]}</h3><ul>${lista.map((q) => item(q, ventana(q))).join("")}</ul></div>`);
 }
 if (grupos[99]) {
